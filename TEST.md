@@ -188,8 +188,9 @@ Restart uvicorn first (it clears the bot's chat memory). Suggested order: pickup
 
 ## Part D — automated tests
 
-`python -m pytest tests -q` → **444 passed, 1 xfailed** (B: 147, C: 210, C2 Part 1: 263,
-C2 Part 2: 310, D Part 1: 308, D Part 2: 356, E: 444; the xfail is G16, out of scope).
+`python -m pytest tests -q` → **497 passed, 1 xfailed** (B: 147, C: 210, C2 Part 1: 263,
+C2 Part 2: 310, D Part 1: 308, D Part 2: 356, E: 494, React panel backend: 495, G48: 497;
+the xfail is G16, out of scope).
 
 ## Before the demo
 

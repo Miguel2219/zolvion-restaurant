@@ -93,7 +93,8 @@ before it is sent.
 | `worker.py` | The thread that answers: `run_once` (claim, group, who answers, send or suppress), `recover` (after a restart), `sync_chatwoot` (retries), the catch-up note, staff notes for receipts |
 | `main.py` | HTTP routes, `handle()`, `receive_receipt()`, `_note_for()`, `quote_note()`, `notify()`, customer messages for confirm/discard, `_clean_for_customer()`; creates the database on import, starts the worker |
 
-`static/`: `kitchen.html`, `reports.html`: plain HTML + JS, no build step. Panel buttons
+`static/`: `kitchen.html`, `reports.html`: plain HTML + JS, no build step, kept beside the React
+panel (`zolvion-restaurant-front`, same API; `PANEL_ORIGINS` = CORS on another domain). Buttons
 send event names straight from `orders.TRANSITIONS`. The browser simulator was removed in
 Task D Part 2; FAKE mode stays for the tests.
 
@@ -105,7 +106,7 @@ Task D Part 2; FAKE mode stays for the tests.
 | `GET /webhook` | Meta's verification handshake (`WHATSAPP_VERIFY_TOKEN`); 404 in Chatwoot mode |
 | `POST /webhook` | Inbound WhatsApp without Chatwoot (404 with it). Signature checked on the raw body first (403); stored for the worker; duplicates skipped by the database; reactions stored as done |
 | `GET /api/config` | Business data, `channel` (`chatwoot`, `whatsapp`, `none`, `incomplete` + `missing`), accounts |
-| `GET /api/board` | Non-terminal orders with items, payment (receipts and cash rows included, discarded ones too; `agree` for «Acordar pago»), transitions, open handoffs (with their Chatwoot state), `chatwoot_link`, `change` (open request, unseen AUTO additions), `map_url`, `notice_failed` |
+| `GET /api/board` | Non-terminal orders with `customer_name` (WhatsApp name, `conversations.display_name`, or null), items, payment (receipts and cash rows included, discarded ones too; `agree` for «Acordar pago»), transitions, open handoffs (with their Chatwoot state), `chatwoot_link`, `change` (open request, unseen AUTO additions), `map_url`, `notice_failed` |
 | `POST /api/orders/{id}/event` | Staff button. 409 if illegal; 400 if reject/cancel has no reason. A terminal state closes an open request (delivered: the customer is told) |
 | `GET /api/menu` | The menu for the panel's editor: items, allowed modifiers, zones (config values) |
 | `POST /api/orders/{id}/edit` | Staff **Editar**: `preview` returns the new order, the message and a token; a save with that token queues the message. 400/409 with Spanish errors |

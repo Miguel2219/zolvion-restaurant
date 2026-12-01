@@ -3,11 +3,14 @@
 Start here. This file says what the system is, why it exists, and which document answers
 which question.
 
-Snapshot these docs describe: code last changed **2026-10-21**, Task E (changes after
-acceptance, the staff's Editar, notices, photos, voice notes, stickers, location; local folder
-`C:\Users\PC\Desktop\zolvion-demo`, git branch `feature/task-e`, on top of Task D merged
-into `main`), with 448 automated tests passing and 1 expected failure (G16); Notion task
-checklists A, B, C, C2 Part 1, C2 Part 2 and D Part 2 all ✅; Task E's not run yet.
+Snapshot these docs describe (updated 2026-12-01): Task E (changes after acceptance, the
+staff's Editar, notices, photos, voice notes, stickers, location, receipts from any bank,
+preparation time) hand-tested 22–31 Oct and merged into `main` as PR #3 (2026-10-31); local
+folder `C:\Users\PC\Desktop\zolvion-demo`. Uncommitted on `main` since: `customer_name` on
+`/api/board` and `PANEL_ORIGINS` (CORS) for the new React panel (`zolvion-restaurant-front`).
+Fixed 2026-12-01: G48 (Claude calls give up after 30 s). 497 automated tests pass, 1
+expected failure (G16). Notion checklists A–D ✅; Task E ✅ except
+the voice rows (35, 50–53: need `ELEVENLABS_API_KEY`) and 57 (f) (Coexistence, G35).
 Anything newer is not reflected here until the docs are updated.
 
 ---
@@ -53,7 +56,8 @@ shows restaurant owners and what the first restaurants use. What is still missin
 - An earlier design (SQS queues, AWS ECS, Terraform, a React panel) was dropped on
   2026-10-21. It is not a reference: decisions taken here are final. Do not bring back its
   states or rules (for example `IN_PREPARATION`, or cancel-and-recreate on an edit) unless
-  Miguel asks.
+  Miguel asks. A **new** React panel (`zolvion-restaurant-front`, started November, same
+  API as `static/kitchen.html`) is a separate decision; the static pages stay to compare.
 - Code comments still cite that design's document names ("R3", "R9", "Invariant 6",
   `order-modification.md`, …) and task-plan labels (Q1–Q3, D3). `rules.md` §4 explains
   each one; the documents themselves no longer exist.

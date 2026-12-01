@@ -30,19 +30,19 @@ PostgreSQL 17 runs as the Windows service `postgresql-x64-17` (setup: `docs/BUIL
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
-python -m pytest tests -q                                   # 494 pass, 1 xfail (G16)
+python -m pytest tests -q                                   # 497 pass, 1 xfail (G16)
 python -m pytest tests/test_flow.py::test_happy_path_pickup # one test
 ```
 
-Pages: `/kitchen` (staff board, also `/`), `/reports`; no simulator since Task D: test with a
-phone (`docs/CHATWOOT-SETUP.md`). `/kitchen?alert=20` fires the unaccepted-order alert at 20 s.
+Pages: `/kitchen` (also `/`), `/reports`, kept to compare with the React panel (`../zolvion-restaurant-front`:
+`pnpm dev`, proxies `/api`). No simulator: test with a phone. `/kitchen?alert=20`: alert at 20 s.
 
 - `POST /api/reset` ("Reiniciar demo") wipes **every** table, photos included, and the chat history.
   `POST /api/reload-config` only rebinds `brain.CATALOG`: restart uvicorn to change config.
 - `.env` is read once, at import, by `app/__init__.py`. All four `CHATWOOT_*` = Chatwoot mode
   (Meta's `/webhook` answers 404); none = Meta directly, or FAKE mode with `WHATSAPP_TOKEN`
   empty (replies only go to `outbound_messages`: the tests); some = every webhook refused.
-  Optional: `MESSAGE_WAIT_SECONDS` (6), `ELEVENLABS_API_KEY` (voice), `RESTAURANT_CONFIG`, `DATABASE_URL`.
+  Optional: `MESSAGE_WAIT_SECONDS` (6), `ELEVENLABS_API_KEY` (voice), `RESTAURANT_CONFIG`, `DATABASE_URL`, `PANEL_ORIGINS` (CORS).
 - Manual tests: `TEST.md` and the Notion "Task X Plan" checklists; `run.md`: setup + demo day.
 
 ## Architecture
@@ -174,7 +174,7 @@ Prep time: Aceptar's `minutes` → `orders.ready_by`; the customer gets «aproxi
   "el pedido anterior" → «No pude verificar el pago de ese pedido.» (`docs/payments.md` §7)
 - Each tool call prints `[bot ...1234] <tool> <args> -> <result>` (160 chars): the only record.
 - `ANTHROPIC_MODEL` (chat; empty → first `models.list()` id with haiku, sonnet, opus) must accept a
-  forced `tool_choice` (Sonnet/Opus 5.5 400s). `ANTHROPIC_PROOF_MODEL` (receipts) empty → the chat model.
+  forced `tool_choice` (Sonnet/Opus 5.5 400s). `ANTHROPIC_PROOF_MODEL` (receipts) empty → the chat model. Every call: 30 s, 1 retry (G48).
 
 ## Adding or changing a tool
 

@@ -982,3 +982,17 @@ def test_an_odd_sticker_reading_is_unclear(monkeypatch):
     question = {"question": "¿Lo agregamos?"}
     assert brain.read_sticker(IMAGE, question) == "UNCLEAR"
     assert brain.read_sticker(IMAGE, question) == "UNCLEAR"
+
+
+# ---- the React panel ------------------------------------------------------------------
+
+def test_the_board_carries_the_whatsapp_name(client):
+    order = _order("ACCEPTED")
+    db.run("DELETE FROM conversations WHERE phone=%s", (PHONE,))
+    assert client.get("/api/board").json()["orders"][0]["customer_name"] is None   # no conversation
+    db.run("INSERT INTO conversations(phone, display_name, created_at) VALUES(%s,%s,%s)",
+           (PHONE, "  ", db.now()))
+    assert client.get("/api/board").json()["orders"][0]["customer_name"] is None   # blank name
+    db.run("UPDATE conversations SET display_name=%s WHERE phone=%s", (" Ana Pérez ", PHONE))
+    card = client.get("/api/board").json()["orders"][0]
+    assert card["id"] == order["id"] and card["customer_name"] == "Ana Pérez"

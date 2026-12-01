@@ -487,12 +487,19 @@ def live_states(phone: str) -> list[str]:
 
 
 def board() -> list[dict]:
-    """Everything the kitchen screen shows: live orders newest first."""
+    """Everything the kitchen screen shows: live orders newest first. `customer_name` is
+    the WhatsApp profile name Chatwoot gave (conversations.display_name): it may be empty
+    or a nickname, never one the customer typed. None when there is none."""
     rows = db.q(
-        "SELECT id FROM orders WHERE state NOT IN ('COMPLETED','CANCELLED','REJECTED','EXPIRED')"
-        " ORDER BY id DESC"
+        "SELECT o.id, c.display_name FROM orders o LEFT JOIN conversations c ON c.phone = o.phone"
+        " WHERE o.state NOT IN ('COMPLETED','CANCELLED','REJECTED','EXPIRED') ORDER BY o.id DESC"
     )
-    return [get(row["id"]) for row in rows]
+    found = []
+    for row in rows:
+        order = get(row["id"])
+        order["customer_name"] = (row["display_name"] or "").strip() or None
+        found.append(order)
+    return found
 
 
 def reopen_cart_after_edit(phone: str) -> None:

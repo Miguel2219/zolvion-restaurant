@@ -26,6 +26,16 @@ STATIC = Path(__file__).resolve().parent.parent / "static"
 app = FastAPI(title="Zolvion demo")
 db.init()
 
+# The React panel (zolvion-restaurant-front) published on its own domain: PANEL_ORIGINS
+# lists those origins, comma-separated. Empty (the default) = no CORS: the old static
+# pages and the panel's Vite dev proxy are same-origin. Receipt photos load in an <img>.
+_PANEL_ORIGINS = [o.strip().rstrip("/") for o in os.environ.get("PANEL_ORIGINS", "").split(",")
+                  if o.strip()]
+if _PANEL_ORIGINS:
+    from fastapi.middleware.cors import CORSMiddleware
+    app.add_middleware(CORSMiddleware, allow_origins=_PANEL_ORIGINS,
+                       allow_methods=["GET", "POST"], allow_headers=["content-type"])
+
 
 def channel() -> str:
     """How customers reach the bot: chatwoot, whatsapp (Meta directly), none (FAKE: no

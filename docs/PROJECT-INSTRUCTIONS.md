@@ -26,7 +26,11 @@ WhatsApp through Chatwoot, two static HTML pages). Launch city: Ocaña (Norte de
 Caseritas Burger (Bucaramanga) is the test restaurant, not a prospect. Tasks A, B, C and
 C2 (Parts 1 and 2) and D (PostgreSQL, then WhatsApp through Chatwoot, where Zolvion is
 the Agent Bot) are done; Task E (changes after acceptance, staff editing, photos, voice notes, stickers,
-location) is coded and waits for its hand test. A notifications bell only if a client asks.
+location, preparation time) is done and merged (31 Oct; voice rows still to test). A new React
+panel (`zolvion-restaurant-front`) is in progress. Everything runs on Miguel's laptop so far.
+Decided 2026-12-01: the voice-note test, a pilot with real people, and server/login/backups
+all wait until a restaurant is interested (CURRENT-STATE.md §2).
+A notifications bell only if a client asks.
 
 Read README_1.md first. It maps every other document.
 
@@ -44,6 +48,7 @@ If a document is wrong, say so and propose the fix.
 
 An earlier design (SQS, ECS, Terraform, React) was dropped on 2026-10-21. Do not bring
 back its rules or states (IN_PREPARATION, cancel-and-recreate on edits) unless Miguel asks.
+The new React panel (November) only replaces the static pages; it is not that design.
 
 Rules the system must never break are in rules.md. The most important: the AI never
 produces a number the customer sees; the bot never confirms a payment; customer messages

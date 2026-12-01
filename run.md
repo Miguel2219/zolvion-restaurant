@@ -50,7 +50,7 @@ checked.
 
 ## Step 4 — Check before connecting (5 min) — do not skip
 
-`python -m pytest tests -q` → **448 passed, 1 xfailed**. Open
+`python -m pytest tests -q` → **497 passed, 1 xfailed**. Open
 http://localhost:8000/kitchen (staff panel) and http://localhost:8000/reports (owner's
 reports): both load, the panel says WhatsApp is not connected. There is no simulator: the
 customer side is a real phone from Step 7. **If anything fails here, fix it now.**

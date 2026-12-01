@@ -1,12 +1,12 @@
 # Current state
 
-Snapshot: code last changed 2026-10-21 on branch `feature/task-e`: Task E (changes after
-acceptance, the staff's Editar, durable notices, G43, photos, voice notes, sticker answers,
-location, files) is
-coded and waits for its hand test; Task D (WhatsApp through Chatwoot, PostgreSQL) is merged
-into `main`. Tests run 2026-10-22: 444 pass, 1 expected failure (G16). Notion checklists ✅: Task A 2026-09-23, Tasks B and C
+Snapshot (updated 2026-12-01): Task E is hand-tested and merged into `main` (PR #3,
+2026-10-31). Uncommitted on `main`: `customer_name` on `/api/board` and `PANEL_ORIGINS`
+(CORS) for the React panel `zolvion-restaurant-front` (not a git repo yet), and the G48 fix
+(every Claude call gives up after 30 s, 1 retry). Tests 2026-12-01: 497 pass, 1 expected failure (G16). Notion checklists ✅: Task A 2026-09-23, Tasks B and C
 2026-09-30, Task C2 Part 1 2026-10-06, Task C2 Part 2 2026-10-11, Task D Part 2 2026-10-18
-(16/16, local self-hosted Chatwoot, pure Cloud API number) (Bogotá time).
+(16/16, local self-hosted Chatwoot, pure Cloud API number), Task E 2026-10-31 except the
+voice rows and 57 (f) (Bogotá time). Everything so far runs on Miguel's laptop (G5).
 
 ---
 
@@ -77,6 +77,9 @@ into `main`. Tests run 2026-10-22: 444 pass, 1 expected failure (G16). Notion ch
   the conversation to a person there (private note, Open); «Chatwoot sin actualizar» while
   that fails. "Ya lo atendí" gives it back to the bot first.
 - "ver conversación" on each card opens the order's conversation in Chatwoot.
+- Aceptar asks how long the order takes (15 · 20 · 30 · 45 min); the customer gets
+  «aproximadamente X minutos», the card counts down «⏱ Listo HH:MM · faltan N min» (red when
+  late); Cambiar tiempo in Recibidos tells the customer the new time.
 - Red pulse for a Nuevos order older than 600 s (`/kitchen?alert=20` for demos).
 - Green dot + "WhatsApp por Chatwoot" (or "WhatsApp directo"); grey dot + banner = not
   connected, or Chatwoot settings missing.
@@ -103,9 +106,11 @@ Each task has a Notion "Task X Plan" checklist that Miguel tests by hand (`WORKF
 | C2 Part 1 | Fixes for the 1 Oct code review, R1–R12 and R3b (§3): cash counts toward what is owed by transfer, confirm message, a modifier added twice, non-text messages, Spanish errors, order creation in one transaction, replies cleaned of the order code and "cocina", stop instruction, last model call, amounts typed by staff. Follow-up (4 Oct): R2a and R7 failed the first manual run; the bot's payment text was fixed | Done: 18/18 ✅ (263 tests). Re-runs 4 and 6 Oct |
 | C2 Part 2 | "Pagos" block: one row per cash registration, ✕ to discard a receipt or cash (reason; a method only cash set goes back with the last cash row), no cash warning; code-built payment sentence copied verbatim and checked at the end of every turn (G29, G30, R1 wording; Gaps 1–7 decided 7 Oct); "Cómo pagaron" by money received (G27). Follow-up (8 and 13 Oct): two models, Haiku first when `ANTHROPIC_MODEL` is empty | Done: 8/8 ✅ 2026-10-11 (306 tests; 13 of the 21 planned rows left to automated tests) |
 | D | Integration only (decided 2026-10-14). Part 1: SQLite → PostgreSQL. Part 2: WhatsApp through a Chatwoot inbox (pure Cloud API or Coexistence; Chatwoot Cloud or self-hosted); Zolvion is its Agent Bot and answers only while a conversation is Pending; a handoff hands it to a person; consecutive messages answered together; a worker thread answers (webhooks only store); "ver conversación" on the card; simulator removed. Step 0 (16 Oct) recorded 84 real Chatwoot events | Part 1 coded 2026-10-15. Part 2: Done, 16/16 ✅ 2026-10-18 (356 tests) |
-| E | Before looking for the first client (decided 2026-10-21): changes after acceptance (an authorized drink added on the customer's "sí"; anything else a request staff accept or reject on the card, revision-guarded); staff **Editar** on every card; notices saved with their change and resendable; G43; wait 6 s; photos classified (caption kept), stickers seen, pin on the card, files ask for a screenshot. Addendum (same day): voice notes transcribed (ElevenLabs Scribe v2), stickers answer the one pending yes/no question. A GPT review of the plan (`outputs/task-e-review.md`) was checked gap by gap | Coded 2026-10-21 on `feature/task-e` (444 tests; quoted replies added 2026-10-22). Notion "Task E Plan" (50 rows) not run yet |
+| E | Before looking for the first client (decided 2026-10-21): changes after acceptance (an authorized drink added on the customer's "sí"; anything else a request staff accept or reject on the card, revision-guarded); staff **Editar** on every card; notices saved with their change and resendable; G43; wait 6 s; photos classified (caption kept), stickers seen, pin on the card, files ask for a screenshot. Addendum (same day): voice notes transcribed (ElevenLabs Scribe v2), stickers answer the one pending yes/no question. A GPT review of the plan (`outputs/task-e-review.md`) was checked gap by gap | Done 2026-10-31, merged as PR #3 (494 tests). Added during the hand test: quoted replies, masked holder names from any bank, a repeated receipt with no reference, preparation time (Aceptar asks the minutes). Notion "Task E Plan" (62 rows) ✅ except voice rows 35, 50–53 and 57 (f) |
+| — | React panel `zolvion-restaurant-front` (React + Vite + TypeScript, same API): backend part (`customer_name`, `PANEL_ORIGINS`) coded, uncommitted (495 tests) | In progress, no Notion checklist yet |
 | — | Only if a client in production asks: a notifications bell (G23) | Not planned |
-| — | After the first client says yes: server, login, backups; opening hours, delivery on/off, timers; a live Coexistence test | Not started |
+| — | After a restaurant is interested (Miguel, 2026-12-01): the voice-note hand test (Task E rows 35, 50–53, needs `ELEVENLABS_API_KEY`) and a controlled pilot (a few real people ordering from their phones, Miguel on the panel) | Waiting for a client |
+| — | After the first client says yes: server, login, backups (G1–G3, G5, G7); Chatwoot Cloud paid plan if the restaurant keeps its number (Coexistence: 30 days of WhatsApp Business use first, G35, G36); opening hours, delivery on/off, timers | Not started |
 
 Task B rows about the "Llegó otro comprobante…" box and "Confirmar pago manualmente"
 describe behaviour that Task C replaced. Only what is written here is known about the
@@ -143,14 +148,14 @@ panel or on a phone shows it.
 
 `tests/test_flow.py`: Tasks A–C plus the C2 Part 2 section (cash rows and the ✕, Gaps 1–7,
 the payment sentence, the end-of-turn check with a scripted model, reports, schema, the two models), **255
-cases**, all passing (Task D Part 1 dropped 4 tests of the SQLite upgrade steps and added 2).
+cases** at C2 Part 2, **281** now (Task E's fixes added receipt and payment-check cases).
 `tests/test_review_bugs.py` (Task C2 Part 1): one or more tests per defect of §3 plus the
-4 Oct follow-up, **54 cases**: 53 pass, and `test_g16_order_code_loop_is_bounded` stays an
-expected failure (G16, out of scope); R5 and R9 now go through the worker.
-`tests/test_chatwoot.py` (Task D Part 2): **48 cases** on the Chatwoot integration, with
-recorded events and a fake Chatwoot. `tests/test_task_e.py` (Task E): **76 cases** (changes
-after acceptance, Editar, notices, G43, photos, voice notes, stickers, location, files; two Task B tests
-of the old window-3 handoff were rewritten for proposals). They run on PostgreSQL
-(`tests/conftest.py`). Together **444 passed, 1 xfailed** (2026-10-22; the warnings are FastAPI's `on_event` and
+4 Oct follow-up and G48, **56 cases**: 55 pass, and `test_g16_order_code_loop_is_bounded`
+stays an expected failure (G16, out of scope); R5 and R9 now go through the worker.
+`tests/test_chatwoot.py` (Task D Part 2): **60 cases** on the Chatwoot integration, with
+recorded events and a fake Chatwoot. `tests/test_task_e.py` (Task E): **80 cases** (changes
+after acceptance, Editar, notices, G43, photos, voice notes, stickers, location, files, the
+React panel's `customer_name`). `tests/test_ready_time.py`: **21 cases** (preparation time).
+They run on PostgreSQL (`tests/conftest.py`). Together **497 passed, 1 xfailed** (2026-12-01; the warnings are FastAPI's `on_event` and
 one from Starlette's test client, G10). No AI calls happen in tests. Areas:
 `BUILD-AND-RUN.md` §5.

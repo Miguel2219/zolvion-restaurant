@@ -72,7 +72,7 @@ The virtualenv folder is `venv/` (ignored by git). If PowerShell blocks activati
 ```powershell
 uvicorn app.main:app --reload --port 8000
 
-python -m pytest tests -q                                    # all tests (448 pass, 1 xfail)
+python -m pytest tests -q                                    # all tests (497 pass, 1 xfail)
 python -m pytest tests -q -k wrong_amount                    # by name
 python -m pytest tests/test_flow.py::test_happy_path_pickup  # one test
 ```
@@ -86,11 +86,17 @@ conversation it prints one line per tool call: `[bot ...1234] <tool> <args> -> <
 Pages: `http://localhost:8000/kitchen` (also `/`), `/reports`. There is no simulator: the
 customer side is a real phone. `/kitchen?alert=20` fires the unaccepted-order alert after 20 s.
 
+The React panel (`../zolvion-restaurant-front`, its README) replaces those pages; they stay for
+comparison. With the backend on :8000, `pnpm dev` there serves it on `http://localhost:5173`
+(same `/`, `/kitchen`, `/reports`) and its proxy sends `/api` here, so no CORS. Published on
+another domain: `PANEL_ORIGINS=https://panel.example.com` here, `VITE_API_URL` there.
+
 ## 5. Tests
 
-- Three files: `tests/test_flow.py` (behaviour by area), `tests/test_review_bugs.py`
-  (one or more tests per code-review defect R1–R12, `CURRENT-STATE.md` §3) and
-  `tests/test_chatwoot.py` (Task D Part 2, below).
+- Five files: `tests/test_flow.py` (behaviour by area), `tests/test_review_bugs.py`
+  (one or more tests per code-review defect R1–R12, `CURRENT-STATE.md` §3, and G48),
+  `tests/test_chatwoot.py` (Task D Part 2, below), `tests/test_task_e.py` (Task E and the
+  React panel's `customer_name`) and `tests/test_ready_time.py` (preparation time).
 - `tests/conftest.py` runs first: it points `DATABASE_URL` at the same server with `_test`
   added to the database name (`TEST_DATABASE_URL` overrides it), creates that database if
   missing, and stops unless the name ends in `_test`. PostgreSQL must be running.
@@ -118,8 +124,8 @@ customer side is a real phone. `/kitchen?alert=20` fires the unaccepted-order al
   check, "Cómo pagaron").
 - Not covered: what the real AI decides (tool choice, wording). The Notion checklists and
   `TEST.md` test that by hand.
-- Result on 2026-10-22 (Task E): 448 passed, 1 xfailed (the G16 expected failure
-  in `tests/test_review_bugs.py`) in about 45 s; `tests/test_task_e.py` covers Task E; the warnings are `on_event` deprecations
+- Result on 2026-12-01: 497 passed, 1 xfailed (the G16 expected failure in
+  `tests/test_review_bugs.py`) in 1–3 min; the warnings are `on_event` deprecations
   and one from Starlette's test client (G10).
 
 ## 6. Connecting real WhatsApp
