@@ -29,6 +29,13 @@ _fresh_after: dict[str, int] = {}
 # questions make (a 400 on every payment message), and Haiku 5.5 accepts it.
 PREFERRED = ("haiku", "sonnet", "opus")
 
+# G48: the SDK's default is 10 minutes per try and 2 retries, and the one worker thread
+# waits for every call, so one hung call silenced every customer (Task E row 55: 6 min).
+# A call capped here (at most about 1 minute with its retry) fails like any API error:
+# the history goes back, and the worker sends FAILED_TEXT and marks the message FAILED.
+API_TIMEOUT_SECONDS = 30
+API_MAX_RETRIES = 1
+
 
 class NotConfigured(RuntimeError):
     pass
@@ -44,7 +51,7 @@ def client() -> Anthropic:
                 "carpeta del proyecto, que tenga la línea ANTHROPIC_API_KEY=sk-ant-... "
                 "y reinicia uvicorn."
             )
-        _client = Anthropic(api_key=key)
+        _client = Anthropic(api_key=key, timeout=API_TIMEOUT_SECONDS, max_retries=API_MAX_RETRIES)
     return _client
 
 

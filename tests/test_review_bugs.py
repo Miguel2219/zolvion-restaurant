@@ -595,3 +595,31 @@ def test_g16_order_code_loop_is_bounded(monkeypatch):
         orders.create_from_cart(PHONE, "PICKUP")
     except _Stuck:
         pytest.fail("G16: the code loop never gives up")
+
+
+# ---- G48 (Task E row 55): a hung model call must not silence every customer ----------
+
+def test_g48_the_api_client_gives_up_in_time(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
+    monkeypatch.setattr(brain, "_client", None)
+    built = brain.client()
+    assert built.timeout == brain.API_TIMEOUT_SECONDS == 30     # SDK default: 600 s
+    assert built.max_retries == brain.API_MAX_RETRIES == 1      # SDK default: 2
+
+
+def test_g48_a_timed_out_call_gets_the_apology_and_the_next_message_works(monkeypatch):
+    import anthropic
+    import httpx
+
+    def hang(kw):
+        raise anthropic.APITimeoutError(request=httpx.Request("POST", "https://api.anthropic.com"))
+
+    _fake_model(monkeypatch, hang)
+    _webhook(monkeypatch, {"type": "text", "text": {"body": "hola"}})
+    assert _last_outbound() == worker.FAILED_TEXT
+    row = db.q1("SELECT status, error FROM inbound_messages ORDER BY received_at DESC LIMIT 1")
+    assert row["status"] == "FAILED" and row["error"].startswith("APITimeoutError")
+
+    _fake_model(monkeypatch, lambda kw: _text("¡Hola! ¿Qué desea pedir?"))
+    _webhook(monkeypatch, {"type": "text", "text": {"body": "hola"}})
+    assert _last_outbound() == "¡Hola! ¿Qué desea pedir?"

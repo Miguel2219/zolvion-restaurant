@@ -1,7 +1,7 @@
 # Known gaps
 
-What stands between the code at the snapshot (`README_1.md`, checked 2026-10-21 for Task
-E) and an MVP a restaurant can run every day. Every item was observed in the code,
+What stands between the code at the snapshot (`README_1.md`, checked 2026-12-01 after
+Task E) and an MVP a restaurant can run every day. Every item was observed in the code,
 the repo docs or the Notion checklists.
 
 These are **observations, not decisions.** Which ones get fixed, in what order and how
@@ -91,15 +91,19 @@ Numbers are never reused: a closed gap moves to §7 and keeps its number.
   "six-minute demo"; the webhooks only store messages and a worker thread answers them, so
   the server keeps answering meanwhile; while a person has the conversation in Chatwoot the
   bot stays quiet.
-- G38, G43 (closed in code 2026-10-21, Task E; hand test pending): a webp image is still a
+- G38, G43 (closed in code 2026-10-21, Task E; G43 ✅ by hand 27 Oct, row 32; G38 only by tests): a webp image is still a
   sticker, but the bot sees it and, with a live order, it is checked like any photo (not
   verified with a real webp receipt); after a finished order the bot's history is cleared
   once, so an old order no longer leaks into a new cart. An image's caption now reaches the
   bot.
-- G15 (closed in code 2026-10-21, Task E addendum; hand test pending): voice notes are
+- G15 (closed in code 2026-10-21, Task E addendum; hand test waits for a client, Miguel 1 Dec): voice notes are
   transcribed by ElevenLabs Scribe v2 and handled like typed text (G45 tracks accuracy).
-- G46 (found and closed in code 2026-10-22, Task E; hand test on real WhatsApp pending,
-  Coexistence included): a reply that quotes an earlier message reached the bot as plain text,
+- G46 (found and closed in code 2026-10-22, Task E; ✅ by hand 29–31 Oct, row 57 (a)–(e);
+  (f), Coexistence, not testable yet, G35): a reply that quotes an earlier message reached the bot as plain text,
   so it answered against the latest context. Now the bot gets a note saying who wrote the
   quoted message and what it said (a photo by date, and as a receipt when it was one, never
   an amount); the payment question never reads it. Fields from recordings (`quote_*.json`).
+- G48 (found 2026-10-30, Task E row 55; closed in code 2026-12-01): a hung call to Claude left a
+  customer 6 min with no answer while the one worker waited. Every call now gives up after
+  30 s with 1 retry (`brain.API_TIMEOUT_SECONDS`, `API_MAX_RETRIES`); the customer gets «Perdón,
+  se me cruzaron los cables. ¿Me repite el pedido?» and the next message works.
