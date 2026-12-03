@@ -3,14 +3,16 @@
 Start here. This file says what the system is, why it exists, and which document answers
 which question.
 
-Snapshot these docs describe (updated 2026-12-01): Task E (changes after acceptance, the
-staff's Editar, notices, photos, voice notes, stickers, location, receipts from any bank,
-preparation time) hand-tested 22–31 Oct and merged into `main` as PR #3 (2026-10-31); local
-folder `C:\Users\PC\Desktop\zolvion-demo`. Uncommitted on `main` since: `customer_name` on
-`/api/board` and `PANEL_ORIGINS` (CORS) for the new React panel (`zolvion-restaurant-front`).
-Fixed 2026-12-01: G48 (Claude calls give up after 30 s). 497 automated tests pass, 1
-expected failure (G16). Notion checklists A–D ✅; Task E ✅ except
-the voice rows (35, 50–53: need `ELEVENLABS_API_KEY`) and 57 (f) (Coexistence, G35).
+Snapshot these docs describe (updated 2026-12-03): everything built so far is in `main`:
+Task E (changes after acceptance, the staff's Editar, notices, photos, voice notes, stickers,
+location, receipts from any bank, preparation time; PR #3, 2026-10-31), then `customer_name`
+on `/api/board` and `PANEL_ORIGINS` (CORS) for the new React panel (`zolvion-restaurant-front`)
+and the G48 fix (Claude calls give up after 30 s) (PR #4). Local folder
+`C:\Users\PC\Desktop\zolvion-demo`. 497 automated tests pass, 1 expected failure (G16).
+Notion checklists A–E ✅. **The only thing missing is `ELEVENLABS_API_KEY`** in `.env`: without
+it voice notes are not transcribed and Task E rows 35, 50–53 can't be tested; Miguel creates
+it when a restaurant is interested. Row 57 (f) (Coexistence, G35) can't be tested on this
+number: Meta needs 30 days of WhatsApp Business use first.
 Anything newer is not reflected here until the docs are updated.
 
 ---

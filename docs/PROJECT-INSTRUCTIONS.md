@@ -26,8 +26,9 @@ WhatsApp through Chatwoot, two static HTML pages). Launch city: Ocaña (Norte de
 Caseritas Burger (Bucaramanga) is the test restaurant, not a prospect. Tasks A, B, C and
 C2 (Parts 1 and 2) and D (PostgreSQL, then WhatsApp through Chatwoot, where Zolvion is
 the Agent Bot) are done; Task E (changes after acceptance, staff editing, photos, voice notes, stickers,
-location, preparation time) is done and merged (31 Oct; voice rows still to test). A new React
-panel (`zolvion-restaurant-front`) is in progress. Everything runs on Miguel's laptop so far.
+location, preparation time) is done and merged (31 Oct), as are the backend for a new React
+panel (`zolvion-restaurant-front`) and the G48 fix (PR #4). The only thing missing is the
+ElevenLabs key (`ELEVENLABS_API_KEY`) for voice notes. Everything runs on Miguel's laptop.
 Decided 2026-12-01: the voice-note test, a pilot with real people, and server/login/backups
 all wait until a restaurant is interested (CURRENT-STATE.md §2).
 A notifications bell only if a client asks.

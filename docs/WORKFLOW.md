@@ -18,7 +18,7 @@ How work on the MVP is organised, who does what, and how a task goes from idea t
 Work is split into tasks named by letter. Done: A (payments), B (editing orders and
 handoffs), C (one row per receipt), C2 Part 1 (fixes from the 1 Oct code review), C2
 Part 2 (the "Pagos" block), D (PostgreSQL, then WhatsApp through Chatwoot), E (before the
-first client; voice rows still open). What comes after: `CURRENT-STATE.md` §2.
+first client; only the voice rows wait for `ELEVENLABS_API_KEY`). What comes after: `CURRENT-STATE.md` §2.
 
 A code review can start a task: Claude Code reviews the code, Miguel reproduces each
 finding by hand on a "Bug Check" page, and the findings become the task's rows (C2).

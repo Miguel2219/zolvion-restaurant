@@ -1,9 +1,10 @@
 # Current state
 
-Snapshot (updated 2026-12-01): Task E is hand-tested and merged into `main` (PR #3,
-2026-10-31). Uncommitted on `main`: `customer_name` on `/api/board` and `PANEL_ORIGINS`
-(CORS) for the React panel `zolvion-restaurant-front` (not a git repo yet), and the G48 fix
-(every Claude call gives up after 30 s, 1 retry). Tests 2026-12-01: 497 pass, 1 expected failure (G16). Notion checklists ✅: Task A 2026-09-23, Tasks B and C
+Snapshot (updated 2026-12-03): everything built is in `main`: Task E (PR #3, 2026-10-31),
+then `customer_name` on `/api/board` and `PANEL_ORIGINS` (CORS) for the React panel
+`zolvion-restaurant-front` (not a git repo yet) and the G48 fix (every Claude call gives up
+after 30 s, 1 retry) (PR #4). **Only missing: `ELEVENLABS_API_KEY`** (voice notes; Task E
+rows 35, 50–53), created when a restaurant is interested. Tests 2026-12-01: 497 pass, 1 expected failure (G16). Notion checklists ✅: Task A 2026-09-23, Tasks B and C
 2026-09-30, Task C2 Part 1 2026-10-06, Task C2 Part 2 2026-10-11, Task D Part 2 2026-10-18
 (16/16, local self-hosted Chatwoot, pure Cloud API number), Task E 2026-10-31 except the
 voice rows and 57 (f) (Bogotá time). Everything so far runs on Miguel's laptop (G5).
@@ -107,7 +108,7 @@ Each task has a Notion "Task X Plan" checklist that Miguel tests by hand (`WORKF
 | C2 Part 2 | "Pagos" block: one row per cash registration, ✕ to discard a receipt or cash (reason; a method only cash set goes back with the last cash row), no cash warning; code-built payment sentence copied verbatim and checked at the end of every turn (G29, G30, R1 wording; Gaps 1–7 decided 7 Oct); "Cómo pagaron" by money received (G27). Follow-up (8 and 13 Oct): two models, Haiku first when `ANTHROPIC_MODEL` is empty | Done: 8/8 ✅ 2026-10-11 (306 tests; 13 of the 21 planned rows left to automated tests) |
 | D | Integration only (decided 2026-10-14). Part 1: SQLite → PostgreSQL. Part 2: WhatsApp through a Chatwoot inbox (pure Cloud API or Coexistence; Chatwoot Cloud or self-hosted); Zolvion is its Agent Bot and answers only while a conversation is Pending; a handoff hands it to a person; consecutive messages answered together; a worker thread answers (webhooks only store); "ver conversación" on the card; simulator removed. Step 0 (16 Oct) recorded 84 real Chatwoot events | Part 1 coded 2026-10-15. Part 2: Done, 16/16 ✅ 2026-10-18 (356 tests) |
 | E | Before looking for the first client (decided 2026-10-21): changes after acceptance (an authorized drink added on the customer's "sí"; anything else a request staff accept or reject on the card, revision-guarded); staff **Editar** on every card; notices saved with their change and resendable; G43; wait 6 s; photos classified (caption kept), stickers seen, pin on the card, files ask for a screenshot. Addendum (same day): voice notes transcribed (ElevenLabs Scribe v2), stickers answer the one pending yes/no question. A GPT review of the plan (`outputs/task-e-review.md`) was checked gap by gap | Done 2026-10-31, merged as PR #3 (494 tests). Added during the hand test: quoted replies, masked holder names from any bank, a repeated receipt with no reference, preparation time (Aceptar asks the minutes). Notion "Task E Plan" (62 rows) ✅ except voice rows 35, 50–53 and 57 (f) |
-| — | React panel `zolvion-restaurant-front` (React + Vite + TypeScript, same API): backend part (`customer_name`, `PANEL_ORIGINS`) coded, uncommitted (495 tests) | In progress, no Notion checklist yet |
+| — | React panel `zolvion-restaurant-front` (React + Vite + TypeScript, same API): backend part (`customer_name`, `PANEL_ORIGINS`) and G48, merged as PR #4 (497 tests) | Backend done; the panel's own folder is not in git yet |
 | — | Only if a client in production asks: a notifications bell (G23) | Not planned |
 | — | After a restaurant is interested (Miguel, 2026-12-01): the voice-note hand test (Task E rows 35, 50–53, needs `ELEVENLABS_API_KEY`) and a controlled pilot (a few real people ordering from their phones, Miguel on the panel) | Waiting for a client |
 | — | After the first client says yes: server, login, backups (G1–G3, G5, G7); Chatwoot Cloud paid plan if the restaurant keeps its number (Coexistence: 30 days of WhatsApp Business use first, G35, G36); opening hours, delivery on/off, timers | Not started |
